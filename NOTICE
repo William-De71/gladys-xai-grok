@@ -1,0 +1,12 @@
+Gladys xAI Grok integration
+Copyright 2026 William-De71
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It sends the AI requests of a Gladys Assistant instance (chat messages, the
+history, tool definitions and results, chat images, the questions of the web
+search scene action) to the xAI API (https://api.x.ai), with the API key of
+the administrator, and returns the answers to Gladys.
+
+xAI, Grok and X are trademarks of their respective owners (SpaceXSI, X Corp).
+This project is not affiliated with, endorsed or sponsored by them.

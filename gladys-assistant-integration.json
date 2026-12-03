@@ -1,0 +1,683 @@
+{
+  "manifest_version": 1,
+  "type": "ai",
+  "name": "xAI Grok",
+  "description": {
+    "en": "Run the Gladys assistant on xAI Grok models with your own xAI API key.",
+    "fr": "Faites tourner l’assistant Gladys sur les modèles Grok de xAI avec votre clé d’API xAI.",
+    "de": "Betreibe den Gladys-Assistenten mit Grok-Modellen von xAI und deinem xAI-API-Schlüssel.",
+    "es": "Haga funcionar el asistente de Gladys con los modelos Grok de xAI y su clave de API de xAI."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-xai-grok:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["assistants"],
+  "keywords": [
+    "grok",
+    "xai",
+    "spacexsi",
+    "grok-4.7",
+    "llm",
+    "chatbot",
+    "x-search",
+    "web-search",
+    "ia",
+    "ki"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-xai-grok/main/cover.jpg",
+  "transports": ["cloud"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
+      "description": {
+        "en": "The assistant answers through the xAI API, billed per use on your xAI team (prepaid credits or invoice): create an API key on console.x.ai, paste it below, then select this integration in Settings, Artificial Intelligence. xAI then sees every chat message, the history, the state of the devices Grok reads and the chat images.",
+        "fr": "L’assistant répond via l’API xAI, facturée à l’usage sur votre équipe xAI (crédits prépayés ou facture) : créez une clé d’API sur console.x.ai, collez-la ci-dessous, puis choisissez cette intégration dans Paramètres, Intelligence artificielle. xAI voit alors chaque message du chat, l’historique, l’état des appareils que Grok consulte et les images du chat.",
+        "de": "Der Assistent antwortet über die xAI-API, die nach Nutzung über dein xAI-Team abgerechnet wird (Prepaid-Guthaben oder Rechnung): Erstelle einen API-Schlüssel auf console.x.ai, füge ihn unten ein und wähle dann diese Integration unter Einstellungen, Künstliche Intelligenz. xAI sieht dann jede Chat-Nachricht, den Verlauf, den Zustand der Geräte, die Grok abfragt, und die Bilder des Chats.",
+        "es": "El asistente responde a través de la API de xAI, facturada por uso en su equipo de xAI (créditos prepagados o factura): cree una clave de API en console.x.ai, péguela abajo y luego elija esta integración en Ajustes, Inteligencia artificial. xAI ve entonces cada mensaje del chat, el historial, el estado de los dispositivos que consulta Grok y las imágenes del chat."
+      },
+      "links": [
+        {
+          "url": "https://console.x.ai/team/default/api-keys",
+          "label": {
+            "en": "xAI API keys",
+            "fr": "Clés d’API xAI",
+            "de": "xAI-API-Schlüssel",
+            "es": "Claves de API de xAI"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-xai-grok/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "type": "section",
+      "label": {
+        "en": "Costs and privacy",
+        "fr": "Coûts et confidentialité",
+        "de": "Kosten und Datenschutz",
+        "es": "Costes y privacidad"
+      },
+      "description": {
+        "en": "xAI does not train on API data without your permission, but keeps requests and answers 30 days for abuse audits, unless zero data retention is on for the team. Every chat message also runs the router; the widget shows the cost xAI bills for each answer.",
+        "fr": "xAI n’entraîne pas ses modèles sur les données de l’API sans votre accord, mais garde requêtes et réponses 30 jours pour les contrôles d’abus, sauf si la rétention zéro est activée pour l’équipe. Chaque message du chat passe aussi par le routeur ; le widget affiche le coût que xAI facture pour chaque réponse.",
+        "de": "xAI trainiert nicht ohne deine Zustimmung mit API-Daten, bewahrt Anfragen und Antworten aber 30 Tage für Missbrauchsprüfungen auf, außer Zero Data Retention ist für das Team aktiv. Jede Chat-Nachricht läuft auch über den Router; das Widget zeigt die Kosten, die xAI für jede Antwort berechnet.",
+        "es": "xAI no entrena con los datos de la API sin su permiso, pero conserva solicitudes y respuestas 30 días para controles de abuso, salvo que la retención cero esté activada para el equipo. Cada mensaje del chat pasa también por el enrutador; el widget muestra el coste que xAI factura por cada respuesta."
+      }
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "xAI API key",
+        "fr": "Clé d’API xAI",
+        "de": "xAI-API-Schlüssel",
+        "es": "Clave de API de xAI"
+      },
+      "description": {
+        "en": "Created on console.x.ai, in API Keys (it starts with xai-). It stays in Gladys and is never shown again nor logged.",
+        "fr": "Créée sur console.x.ai, dans API Keys (elle commence par xai-). Elle reste dans Gladys, n’est plus jamais affichée ni journalisée.",
+        "de": "Auf console.x.ai unter API Keys erstellt (er beginnt mit xai-). Er bleibt in Gladys und wird nie wieder angezeigt oder protokolliert.",
+        "es": "Creada en console.x.ai, en API Keys (empieza por xai-). Se queda en Gladys y nunca se vuelve a mostrar ni se registra."
+      },
+      "required": true
+    },
+    {
+      "key": "model",
+      "type": "select",
+      "label": {
+        "en": "Chat model",
+        "fr": "Modèle du chat",
+        "de": "Chat-Modell",
+        "es": "Modelo del chat"
+      },
+      "description": {
+        "en": "Answers the chat, creates the scenes, writes the weekly digest and runs the web search action. Grok 4.7 is the strongest ($2 / $6 per million tokens in / out); Grok 4.3 costs about half but is less reliable to create scenes.",
+        "fr": "Répond au chat, crée les scènes, rédige le résumé hebdomadaire et fait l’action de recherche web. Grok 4.7 est le plus fort (2 $ / 6 $ le million de jetons en entrée / sortie) ; Grok 4.3 coûte environ moitié moins mais est moins fiable pour créer des scènes.",
+        "de": "Beantwortet den Chat, erstellt die Szenen, schreibt den Wochenrückblick und führt die Websuche-Aktion aus. Grok 4.7 ist am stärksten (2 $ / 6 $ pro Million Tokens Eingabe / Ausgabe); Grok 4.3 kostet etwa die Hälfte, ist beim Erstellen von Szenen aber weniger zuverlässig.",
+        "es": "Responde al chat, crea las escenas, redacta el resumen semanal y ejecuta la acción de búsqueda web. Grok 4.7 es el más potente (2 $ / 6 $ por millón de tokens de entrada / salida); Grok 4.3 cuesta más o menos la mitad pero es menos fiable para crear escenas."
+      },
+      "required": true,
+      "default": "grok-4.7",
+      "options": [
+        {
+          "value": "grok-4.7",
+          "label": {
+            "en": "Grok 4.7 (recommended)",
+            "fr": "Grok 4.7 (recommandé)",
+            "de": "Grok 4.7 (empfohlen)",
+            "es": "Grok 4.7 (recomendado)"
+          }
+        },
+        {
+          "value": "grok-4.6",
+          "label": {
+            "en": "Grok 4.6",
+            "fr": "Grok 4.6",
+            "de": "Grok 4.6",
+            "es": "Grok 4.6"
+          }
+        },
+        {
+          "value": "grok-4.3",
+          "label": {
+            "en": "Grok 4.3",
+            "fr": "Grok 4.3",
+            "de": "Grok 4.3",
+            "es": "Grok 4.3"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Other model (id below)",
+            "fr": "Autre modèle (identifiant ci-dessous)",
+            "de": "Anderes Modell (ID unten)",
+            "es": "Otro modelo (identificador abajo)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fast_model",
+      "type": "select",
+      "label": {
+        "en": "Router model",
+        "fr": "Modèle du routeur",
+        "de": "Router-Modell",
+        "es": "Modelo del enrutador"
+      },
+      "description": {
+        "en": "Sorts every chat message before the answer, and must reply within 20 seconds: a model without reasoning fits best. Grok 4.3 runs it with reasoning off, fast and cheap.",
+        "fr": "Trie chaque message du chat avant la réponse, et doit répondre en moins de 20 secondes : un modèle sans raisonnement convient le mieux. Grok 4.3 le fait raisonnement coupé, vite et pour peu cher.",
+        "de": "Ordnet jede Chat-Nachricht vor der Antwort ein und muss innerhalb von 20 Sekunden antworten: Ein Modell ohne Nachdenken passt am besten. Grok 4.3 erledigt das mit abgeschaltetem Nachdenken, schnell und günstig.",
+        "es": "Clasifica cada mensaje del chat antes de la respuesta y debe contestar en menos de 20 segundos: lo mejor es un modelo sin razonamiento. Grok 4.3 lo hace con el razonamiento desactivado, rápido y barato."
+      },
+      "required": true,
+      "default": "grok-4.3",
+      "options": [
+        {
+          "value": "grok-4.3",
+          "label": {
+            "en": "Grok 4.3 (recommended)",
+            "fr": "Grok 4.3 (recommandé)",
+            "de": "Grok 4.3 (empfohlen)",
+            "es": "Grok 4.3 (recomendado)"
+          }
+        },
+        {
+          "value": "grok-4.20-0309-non-reasoning",
+          "label": {
+            "en": "Grok 4.20 (non-reasoning)",
+            "fr": "Grok 4.20 (non-reasoning)",
+            "de": "Grok 4.20 (non-reasoning)",
+            "es": "Grok 4.20 (non-reasoning)"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Other model (id below)",
+            "fr": "Autre modèle (identifiant ci-dessous)",
+            "de": "Anderes Modell (ID unten)",
+            "es": "Otro modelo (identificador abajo)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "custom_model",
+      "type": "string",
+      "label": {
+        "en": "Other model id",
+        "fr": "Identifiant de l’autre modèle",
+        "de": "ID des anderen Modells",
+        "es": "Identificador del otro modelo"
+      },
+      "description": {
+        "en": "Only for “Other model”: the exact API id of a Grok model (a newer model, an alias such as grok-4.7-latest…). It must call functions through the Responses API.",
+        "fr": "Seulement pour « Autre modèle » : l’identifiant exact d’un modèle Grok (un modèle plus récent, un alias comme grok-4.7-latest…). Il doit savoir appeler des fonctions via l’API Responses.",
+        "de": "Nur für „Anderes Modell“: die genaue API-ID eines Grok-Modells (ein neueres Modell, ein Alias wie grok-4.7-latest…). Es muss über die Responses-API Funktionen aufrufen können.",
+        "es": "Solo para «Otro modelo»: el identificador exacto de un modelo Grok (un modelo más reciente, un alias como grok-4.7-latest…). Debe poder llamar a funciones mediante la API Responses."
+      },
+      "placeholder": {
+        "en": "grok-4.7-latest",
+        "fr": "grok-4.7-latest",
+        "de": "grok-4.7-latest",
+        "es": "grok-4.7-latest"
+      },
+      "required": false
+    },
+    {
+      "key": "reasoning",
+      "type": "select",
+      "label": {
+        "en": "Reasoning of the chat model",
+        "fr": "Raisonnement du modèle du chat",
+        "de": "Nachdenken des Chat-Modells",
+        "es": "Razonamiento del modelo del chat"
+      },
+      "description": {
+        "en": "More reasoning gives better scenes but slower, costlier answers. Only Grok 4.3 can turn it off: “None” becomes low for the others.",
+        "fr": "Plus de raisonnement donne de meilleures scènes mais des réponses plus lentes et plus chères. Seul Grok 4.3 peut l’arrêter : « Aucun » devient faible pour les autres.",
+        "de": "Mehr Nachdenken ergibt bessere Szenen, aber langsamere und teurere Antworten. Nur Grok 4.3 kann es abschalten: „Keines“ wird bei den anderen zu niedrig.",
+        "es": "Más razonamiento da mejores escenas pero respuestas más lentas y caras. Solo Grok 4.3 puede desactivarlo: «Ninguno» pasa a bajo para los demás."
+      },
+      "required": true,
+      "default": "low",
+      "options": [
+        {
+          "value": "none",
+          "label": {
+            "en": "None",
+            "fr": "Aucun",
+            "de": "Keines",
+            "es": "Ninguno"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "en": "Low (recommended)",
+            "fr": "Faible (recommandé)",
+            "de": "Niedrig (empfohlen)",
+            "es": "Bajo (recomendado)"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "en": "Medium",
+            "fr": "Moyen",
+            "de": "Mittel",
+            "es": "Medio"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "en": "High",
+            "fr": "Élevé",
+            "de": "Hoch",
+            "es": "Alto"
+          }
+        }
+      ]
+    },
+    {
+      "key": "max_tokens",
+      "type": "number",
+      "label": {
+        "en": "Maximum answer length (tokens)",
+        "fr": "Longueur maximale d’une réponse (jetons)",
+        "de": "Maximale Antwortlänge (Tokens)",
+        "es": "Longitud máxima de una respuesta (tokens)"
+      },
+      "description": {
+        "en": "The visible text only: xAI does not count the reasoning in it. Raise it if the logs say an answer hit max_tokens.",
+        "fr": "Le texte visible seulement : xAI n’y compte pas le raisonnement. Augmentez-la si les journaux indiquent qu’une réponse a atteint max_tokens.",
+        "de": "Nur der sichtbare Text: xAI zählt das Nachdenken nicht mit. Erhöhe den Wert, wenn die Protokolle melden, dass eine Antwort max_tokens erreicht hat.",
+        "es": "Solo el texto visible: xAI no cuenta el razonamiento en ella. Auméntela si los registros indican que una respuesta ha alcanzado max_tokens."
+      },
+      "required": false,
+      "default": 8000,
+      "min": 1024,
+      "max": 128000
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Asks each chosen model for a one-word answer and shows its time. Spends a few tokens.",
+        "fr": "Demande une réponse d’un mot à chaque modèle choisi et affiche son temps. Consomme quelques jetons.",
+        "de": "Bittet jedes gewählte Modell um eine Antwort aus einem Wort und zeigt die Zeit an. Verbraucht ein paar Tokens.",
+        "es": "Pide una respuesta de una palabra a cada modelo elegido y muestra su tiempo. Consume algunos tokens."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "usage",
+      "icon": "cpu",
+      "label": {
+        "en": "Grok usage",
+        "fr": "Conso Grok",
+        "de": "Grok-Verbrauch",
+        "es": "Consumo Grok"
+      },
+      "description": {
+        "en": "Requests, tokens and cost of the assistant, per day and month, and the last error.",
+        "fr": "Requêtes, jetons et coût de l’assistant, par jour et par mois, et la dernière erreur.",
+        "de": "Anfragen, Tokens und Kosten des Assistenten pro Tag und Monat sowie der letzte Fehler.",
+        "es": "Solicitudes, tokens y coste del asistente, por día y mes, y el último error."
+      }
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "error",
+      "label": {
+        "en": "xAI: the assistant fails",
+        "fr": "xAI : l’assistant est en erreur",
+        "de": "xAI: Der Assistent schlägt fehl",
+        "es": "xAI: el asistente falla"
+      },
+      "description": {
+        "en": "Grok stopped answering: key refused, credits or spending limit, rate limit, model unavailable, API unreachable. Once per failure, not for every message.",
+        "fr": "Grok ne répond plus : clé refusée, crédits ou plafond de dépenses, limite de requêtes, modèle indisponible, API injoignable. Une fois par panne, pas à chaque message.",
+        "de": "Grok antwortet nicht mehr: Schlüssel abgelehnt, Guthaben oder Ausgabenlimit, Anfragelimit, Modell nicht verfügbar, API nicht erreichbar. Einmal pro Ausfall, nicht bei jeder Nachricht.",
+        "es": "Grok ya no responde: clave rechazada, créditos o límite de gasto, límite de solicitudes, modelo no disponible, API inaccesible. Una vez por fallo, no en cada mensaje."
+      },
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Only for",
+            "fr": "Seulement pour",
+            "de": "Nur bei",
+            "es": "Solo para"
+          },
+          "description": {
+            "en": "Leave empty for any failure.",
+            "fr": "Laissez vide pour toute panne.",
+            "de": "Leer lassen für jeden Ausfall.",
+            "es": "Déjelo vacío para cualquier fallo."
+          },
+          "options": [
+            {
+              "value": "auth",
+              "label": {
+                "en": "Key refused",
+                "fr": "Clé refusée",
+                "de": "Schlüssel abgelehnt",
+                "es": "Clave rechazada"
+              }
+            },
+            {
+              "value": "billing",
+              "label": {
+                "en": "Credits or spend limit",
+                "fr": "Crédits ou plafond de dépenses",
+                "de": "Guthaben oder Ausgabenlimit",
+                "es": "Créditos o límite de gasto"
+              }
+            },
+            {
+              "value": "rate_limit",
+              "label": {
+                "en": "Rate limit",
+                "fr": "Limite de requêtes",
+                "de": "Anfragelimit",
+                "es": "Límite de solicitudes"
+              }
+            },
+            {
+              "value": "model",
+              "label": {
+                "en": "Model unavailable",
+                "fr": "Modèle indisponible",
+                "de": "Modell nicht verfügbar",
+                "es": "Modelo no disponible"
+              }
+            },
+            {
+              "value": "unreachable",
+              "label": {
+                "en": "API unreachable",
+                "fr": "API injoignable",
+                "de": "API nicht erreichbar",
+                "es": "API inaccesible"
+              }
+            },
+            {
+              "value": "timeout",
+              "label": {
+                "en": "Too slow",
+                "fr": "Trop lent",
+                "de": "Zu langsam",
+                "es": "Demasiado lento"
+              }
+            },
+            {
+              "value": "server",
+              "label": {
+                "en": "xAI error",
+                "fr": "Erreur xAI",
+                "de": "xAI-Fehler",
+                "es": "Error de xAI"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "kind",
+          "type": "string",
+          "label": {
+            "en": "Kind of failure",
+            "fr": "Type de panne",
+            "de": "Art des Ausfalls",
+            "es": "Tipo de fallo"
+          }
+        },
+        {
+          "key": "message",
+          "type": "string",
+          "label": {
+            "en": "Error message",
+            "fr": "Message d’erreur",
+            "de": "Fehlermeldung",
+            "es": "Mensaje de error"
+          }
+        },
+        {
+          "key": "use",
+          "type": "string",
+          "label": {
+            "en": "Request (chat, router, digest, web)",
+            "fr": "Requête (chat, router, digest, web)",
+            "de": "Anfrage (chat, router, digest, web)",
+            "es": "Solicitud (chat, router, digest, web)"
+          }
+        },
+        {
+          "key": "model",
+          "type": "string",
+          "label": {
+            "en": "Model",
+            "fr": "Modèle",
+            "de": "Modell",
+            "es": "Modelo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "recovered",
+      "label": {
+        "en": "xAI: the assistant answers again",
+        "fr": "xAI : l’assistant répond de nouveau",
+        "de": "xAI: Der Assistent antwortet wieder",
+        "es": "xAI: el asistente vuelve a responder"
+      },
+      "description": {
+        "en": "The first answer after a failure.",
+        "fr": "La première réponse après une panne.",
+        "de": "Die erste Antwort nach einem Ausfall.",
+        "es": "La primera respuesta tras un fallo."
+      },
+      "variables": [
+        {
+          "key": "down_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes of failure",
+            "fr": "Minutes de panne",
+            "de": "Minuten des Ausfalls",
+            "es": "Minutos de fallo"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "web_search",
+      "timeout_seconds": 90,
+      "label": {
+        "en": "Grok: ask with web or X search",
+        "fr": "Grok : demander avec recherche web ou X",
+        "de": "Grok: mit Web- oder X-Suche fragen",
+        "es": "Grok: preguntar con búsqueda web o en X"
+      },
+      "description": {
+        "en": "Grok searches the web or the posts of X and answers briefly: news, traffic, what people say about an event. Each search is billed by xAI ($5 per 1,000 web searches or X posts read) on top of the tokens. Use the answer in a message or a spoken notification.",
+        "fr": "Grok cherche sur le web ou dans les messages de X et répond brièvement : actualités, trafic, ce qui se dit d’un événement. Chaque recherche est facturée par xAI (5 $ les 1 000 recherches web ou messages X lus) en plus des jetons. Utilisez la réponse dans un message ou une annonce vocale.",
+        "de": "Grok sucht im Web oder in den Beiträgen von X und antwortet kurz: Nachrichten, Verkehr, was über ein Ereignis gesagt wird. Jede Suche berechnet xAI zusätzlich zu den Tokens (5 $ pro 1.000 Websuchen oder gelesenen X-Beiträgen). Nutze die Antwort in einer Nachricht oder einer Sprachansage.",
+        "es": "Grok busca en la web o en las publicaciones de X y responde brevemente: noticias, tráfico, lo que se dice de un evento. xAI factura cada búsqueda además de los tokens (5 $ por 1000 búsquedas web o publicaciones de X leídas). Use la respuesta en un mensaje o un aviso de voz."
+      },
+      "fields": [
+        {
+          "key": "question",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Question",
+            "fr": "Question",
+            "de": "Frage",
+            "es": "Pregunta"
+          },
+          "description": {
+            "en": "Scene variables are allowed.",
+            "fr": "Les variables de scène sont acceptées.",
+            "de": "Szenenvariablen sind erlaubt.",
+            "es": "Se admiten variables de escena."
+          },
+          "placeholder": {
+            "en": "What are the main news today in France?",
+            "fr": "Quelles sont les principales actualités du jour en France ?",
+            "de": "Was sind heute die wichtigsten Nachrichten in Deutschland?",
+            "es": "¿Cuáles son las principales noticias de hoy en España?"
+          }
+        },
+        {
+          "key": "source",
+          "type": "select",
+          "required": false,
+          "default": "web",
+          "label": {
+            "en": "Search in",
+            "fr": "Chercher dans",
+            "de": "Suchen in",
+            "es": "Buscar en"
+          },
+          "options": [
+            {
+              "value": "web",
+              "label": {
+                "en": "The web",
+                "fr": "Le web",
+                "de": "Im Web",
+                "es": "La web"
+              }
+            },
+            {
+              "value": "x",
+              "label": {
+                "en": "The posts of X",
+                "fr": "Les messages de X",
+                "de": "Den Beiträgen von X",
+                "es": "Las publicaciones de X"
+              }
+            },
+            {
+              "value": "web_x",
+              "label": {
+                "en": "The web and X",
+                "fr": "Le web et X",
+                "de": "Web und X",
+                "es": "La web y X"
+              }
+            }
+          ]
+        },
+        {
+          "key": "domains",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Only these websites",
+            "fr": "Seulement ces sites",
+            "de": "Nur diese Websites",
+            "es": "Solo estos sitios"
+          },
+          "description": {
+            "en": "Up to 5 domains, separated by commas. Web search only.",
+            "fr": "Jusqu’à 5 domaines, séparés par des virgules. Recherche web seulement.",
+            "de": "Bis zu 5 Domains, durch Kommas getrennt. Nur für die Websuche.",
+            "es": "Hasta 5 dominios, separados por comas. Solo búsqueda web."
+          },
+          "placeholder": {
+            "en": "bbc.co.uk, reuters.com",
+            "fr": "lemonde.fr, francebleu.fr",
+            "de": "tagesschau.de, spiegel.de",
+            "es": "elpais.com, rtve.es"
+          }
+        },
+        {
+          "key": "x_handles",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Only these X accounts",
+            "fr": "Seulement ces comptes X",
+            "de": "Nur diese X-Konten",
+            "es": "Solo estas cuentas de X"
+          },
+          "description": {
+            "en": "Up to 20 accounts, separated by commas. X search only.",
+            "fr": "Jusqu’à 20 comptes, séparés par des virgules. Recherche X seulement.",
+            "de": "Bis zu 20 Konten, durch Kommas getrennt. Nur für die X-Suche.",
+            "es": "Hasta 20 cuentas, separadas por comas. Solo búsqueda en X."
+          },
+          "placeholder": {
+            "en": "@metoffice, @NWS",
+            "fr": "@meteofrance, @VigiCrues",
+            "de": "@DWD_presse, @ADAC",
+            "es": "@AEMET_Esp, @DGTes"
+          }
+        },
+        {
+          "key": "instructions",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Extra instructions",
+            "fr": "Consignes en plus",
+            "de": "Zusätzliche Anweisungen",
+            "es": "Instrucciones adicionales"
+          },
+          "description": {
+            "en": "How to answer: length, tone, what to leave out.",
+            "fr": "Comment répondre : longueur, ton, ce qu’il faut laisser de côté.",
+            "de": "Wie geantwortet werden soll: Länge, Ton, was wegbleiben soll.",
+            "es": "Cómo responder: extensión, tono, qué omitir."
+          },
+          "placeholder": {
+            "en": "Three short sentences, no sport.",
+            "fr": "Trois phrases courtes, pas de sport.",
+            "de": "Drei kurze Sätze, kein Sport.",
+            "es": "Tres frases cortas, sin deportes."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "answer",
+          "type": "string",
+          "label": {
+            "en": "Answer",
+            "fr": "Réponse",
+            "de": "Antwort",
+            "es": "Respuesta"
+          }
+        },
+        {
+          "key": "sources",
+          "type": "string",
+          "label": {
+            "en": "Sources (one per line)",
+            "fr": "Sources (une par ligne)",
+            "de": "Quellen (eine pro Zeile)",
+            "es": "Fuentes (una por línea)"
+          }
+        }
+      ]
+    }
+  ]
+}
